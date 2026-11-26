@@ -5,60 +5,53 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { TbMenu2, TbX } from "react-icons/tb";
-import { portfolioData } from "@/data/portfolio";
 
 const navLinks = [
   { name: "About", href: "#about" },
   { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("about");
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const scrollY = window.scrollY;
+
+      const isAtBottom =
+        window.innerHeight + scrollY >=
+        document.documentElement.scrollHeight - 50;
+
+      if (isAtBottom) {
+        setActiveSection("contact");
+        return;
+      }
+
+      if (scrollY < 100) {
+        setActiveSection("about");
+        return;
+      }
+
+      const scrollPosition = scrollY + 180;
+
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const sectionId = navLinks[i].href.substring(1);
+        const element = document.getElementById(sectionId);
+        if (element && element.offsetTop <= scrollPosition) {
+          setActiveSection(sectionId);
+          break;
+        }
+      }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "-50% 0px -50% 0px",
-      threshold: 0,
-    };
-
-    const observerCallback: IntersectionObserverCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-
-    navLinks.forEach((link) => {
-      const sectionId = link.href.substring(1);
-      const element = document.getElementById(sectionId);
-      if (element) {
-        observer.observe(element);
-      }
-    });
-
-    return () => observer.disconnect();
   }, []);
 
   const handleNavClick = (
@@ -69,8 +62,8 @@ export function Navbar() {
     const targetId = href.replace("#", "");
     const element = document.getElementById(targetId);
     if (element) {
+      setActiveSection(targetId);
       element.scrollIntoView({ behavior: "smooth" });
-      // Prevent hash from appearing in URL
       window.history.replaceState(null, "", window.location.pathname);
     }
     if (isMobileMenuOpen) {
@@ -79,19 +72,12 @@ export function Navbar() {
   };
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent",
-        isScrolled
-          ? "bg-slate-950/80 backdrop-blur-md border-white/5 shadow-sm"
-          : "bg-transparent"
-      )}
-    >
-      <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 h-16 z-50 bg-slate-950/85 backdrop-blur-md border-b border-white/10 shadow-sm flex items-center">
+      <div className="container mx-auto px-4 xl:px-24 flex items-center justify-between w-full">
         <Link
           href="#about"
           onClick={(e) => handleNavClick(e, "#about")}
-          className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
+          className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent leading-none"
         >
           Hartik<span className="text-white"> Teetwal</span>.
         </Link>
@@ -106,7 +92,7 @@ export function Navbar() {
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={cn(
-                  "text-sm font-medium transition-colors relative",
+                  "text-sm font-medium transition-colors relative py-1",
                   isActive
                     ? "text-primary"
                     : "text-slate-300 hover:text-primary"
@@ -123,22 +109,13 @@ export function Navbar() {
               </Link>
             );
           })}
-          {/* {portfolioData.blogUrl && (
-            <a
-              href={portfolioData.blogUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-slate-300 hover:text-primary transition-colors relative"
-            >
-              Blog
-            </a>
-          )} */}
         </nav>
 
         {/* Mobile Menu Toggle */}
         <button
           className="md:hidden text-slate-300 hover:text-white"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle Menu"
         >
           {isMobileMenuOpen ? <TbX size={24} /> : <TbMenu2 size={24} />}
         </button>
@@ -150,9 +127,9 @@ export function Navbar() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="md:hidden absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-lg border-b border-white/5"
+          className="md:hidden absolute top-16 left-0 w-full bg-slate-950/95 backdrop-blur-lg border-b border-white/5"
         >
-          <nav className="flex flex-col p-6 gap-4">
+          <nav className="flex flex-col px-4 py-6 gap-4">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -171,17 +148,6 @@ export function Navbar() {
                 </Link>
               );
             })}
-            {/* {portfolioData.blogUrl && (
-              <a
-                href={portfolioData.blogUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-lg font-medium text-slate-300 hover:text-primary transition-colors"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Blog
-              </a>
-            )} */}
           </nav>
         </motion.div>
       )}

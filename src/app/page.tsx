@@ -8,17 +8,18 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-0">
       <HeroSection />
-      
-      <section className="py-20">
+
+      {/* Experience Section */}
+      <section id="experience" className="py-16">
         <div className="container mx-auto px-4 xl:px-24">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
-            <div id="experience" className="flex-1">
-              <ExperienceSection />
-            </div>
-            <div id="skills" className="flex-1">
-              <TechStack />
-            </div>
-          </div>
+          <ExperienceSection />
+        </div>
+      </section>
+
+      {/* Tech Stack / Skills Section */}
+      <section id="skills" className="py-16 bg-slate-950/30">
+        <div className="container mx-auto px-4 xl:px-24">
+          <TechStack />
         </div>
       </section>
 

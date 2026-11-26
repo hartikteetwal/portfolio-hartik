@@ -13,7 +13,9 @@ export interface Experience {
   company: string;
   role: string;
   period: string;
+  location?: string;
   description: string[];
+  highlights?: string[];
   logo?: string;
 }
 
@@ -144,28 +146,24 @@ export const portfolioData: PortfolioData = {
   },
   experience: [
     {
-      company: "Ezbizsoft Technology pvt. ltd.",
-      role: "Mern Stack Developer",
-      period: "Dec, 2024 - Present",
+      company: "Ezbizsoft Technology Pvt. Ltd.",
+      role: "Full-Stack MERN Developer",
+      period: "Dec 2024 - Present",
+      location: "Noida / Ghaziabad, India",
       description: [
-        "Developed scalable RESTful APIs using Node.js, Express.js, and MongoDB for production applications.",
-        "Built and maintained full-stack web applications with React.js and Next.js, delivering responsive and user-friendly interfaces.",
-        "Designed and optimized database schemas, implemented authentication, and integrated third-party services for secure applications.",
-        "Containerized applications using Docker and deployed backend services on AWS, improving development and deployment workflows.",
-        "Collaborated with cross-functional teams to build new features, resolve production issues, and optimize application performance."
+        "Architected and developed scalable RESTful APIs and real-time services using Node.js, Express.js, Socket.IO, and MongoDB/MySQL for production FinTech and enterprise SaaS platforms.",
+        "Built dynamic, responsive frontend applications with React.js, Next.js, and Redux Toolkit—implementing multi-step onboarding workflows, role-based access control (RBAC), and real-time dashboards.",
+        "Designed optimized relational and NoSQL database schemas, implemented secure OTP & JWT authentication flows, and integrated AWS S3, Nodemailer, and payment/document APIs.",
+        "Containerized full-stack applications using Docker and managed production deployments on AWS (EC2, IAM, S3) with Nginx and PM2, streamlining release cycles and server reliability.",
+        "Collaborated closely with product and UI teams to ship end-to-end features, debug production bottlenecks, and improve API response times."
       ],
+      highlights: [
+        "Finedge Wealth Platform",
+        "QRevo Campaign System",
+        "Real-time Chat & Notifications",
+        "AWS & Docker Deployment"
+      ]
     },
-    // {
-    //   company: "Primebook India",
-    //   role: "Android Engineer",
-    //   period: "Sep, 2021 - May, 2023",
-    //   description: [
-    //     "Built the PikaPika MDM dashboard in Flutter Web.",
-    //     "Developed PrimeOS apps including Game Center and App Store.",
-    //     "Initiated the PrimeOS Browser project and maintained it.",
-    //     "Worked on APIs supporting PrimeOS MDM and system services.",
-    //   ],
-    // },
   ],
   projects: [
     {
