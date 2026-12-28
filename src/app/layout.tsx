@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.vipuljha.com"),
+  metadataBase: new URL("https://portfolio-hartik.vercel.app"),
   title: {
     template: `%s | ${portfolioData.name}`,
     default: `${portfolioData.name} - ${portfolioData.role}`,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     "Kotlin",
     "Flutter",
   ],
-  authors: [{ name: portfolioData.name, url: "https://www.vipuljha.com" }],
+  authors: [{ name: portfolioData.name, url: "https://portfolio-hartik.vercel.app" }],
   creator: portfolioData.name,
   publisher: portfolioData.name,
   formatDetection: {
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://portfolio-hartik.vercel.app/",
+    url: "https://portfolio-hartik.vercel.app",
     title: `${portfolioData.name} - ${portfolioData.role}`,
     description: portfolioData.about,
     siteName: `${portfolioData.name} Portfolio`,
     images: [
       {
-        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4Lo4A0uEWtBELYBHCHQMQaIqMEK0zlmLQraLEKz4KsQ&s",
+        url: "https://raw.githubusercontent.com/hartikteetwal/portfolio-hartik/refs/heads/main/public/images/profile.jpeg",
         width: 1200,
         height: 630,
         alt: `${portfolioData.name} - ${portfolioData.role}`,
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     title: `${portfolioData.name} - ${portfolioData.role}`,
     description: portfolioData.about,
     creator: "@lordarcadius",
-    images: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4Lo4A0uEWtBELYBHCHQMQaIqMEK0zlmLQraLEKz4KsQ&s"],
+    images: ["https://raw.githubusercontent.com/hartikteetwal/portfolio-hartik/refs/heads/main/public/images/profile.jpeg"],
   },
   robots: {
     index: true,
