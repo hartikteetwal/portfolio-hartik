@@ -62,13 +62,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.vipuljha.com",
+    url: "https://portfolio-hartik.vercel.app/",
     title: `${portfolioData.name} - ${portfolioData.role}`,
     description: portfolioData.about,
     siteName: `${portfolioData.name} Portfolio`,
     images: [
       {
-        url: "https://www.vipuljha.com/images/profile.webp",
+        url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4Lo4A0uEWtBELYBHCHQMQaIqMEK0zlmLQraLEKz4KsQ&s",
         width: 1200,
         height: 630,
         alt: `${portfolioData.name} - ${portfolioData.role}`,
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     title: `${portfolioData.name} - ${portfolioData.role}`,
     description: portfolioData.about,
     creator: "@lordarcadius",
-    images: ["https://www.vipuljha.com/images/profile.webp"],
+    images: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4Lo4A0uEWtBELYBHCHQMQaIqMEK0zlmLQraLEKz4KsQ&s"],
   },
   robots: {
     index: true,
